@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <base href="/unused/">
+  <title>PureView · mock masks</title>
+  <style>
+    body { font: 16px/1.4 system-ui, sans-serif; color: #132e23; margin: 24px; background: white; }
+    .grid { display: flex; flex-wrap: wrap; gap: 24px; }
+    img, #mock-background { width: 200px; height: 120px; }
+    #mock-cover { display: block; object-fit: cover; object-position: 70% 50%; }
+    #mock-contain { display: block; object-fit: contain; object-position: center; }
+    #mock-background { background: url('/blue.png') center / cover no-repeat #e7f3eb; background-blend-mode: screen; }
+    #mock-cover, #mock-contain, #mock-full, #mock-seam { filter: var(--pureview-filter); }
+    #mock-background[data-pureview-bg="masked"] {
+      background-image: var(--pureview-bg-image);
+      background-position: var(--pureview-bg-position);
+      background-size: var(--pureview-bg-size);
+      background-origin: var(--pureview-bg-origin);
+      background-clip: var(--pureview-bg-clip);
+      background-repeat: var(--pureview-bg-repeat);
+      background-attachment: var(--pureview-bg-attachment);
+      background-blend-mode: var(--pureview-bg-blend);
+    }
+  </style>
+</head>
+<body><h1>Mock detections</h1><p>These rectangles use fixed synthetic coordinates. This page demonstrates rendering without AI. Pause PureView on this local site for the demonstration.</p>
+  <div class="grid">
+    <section><h2>Cover</h2><img id="mock-cover" src="/blue.png" alt="Synthetic cover example"></section>
+    <section><h2>Contain</h2><img id="mock-contain" src="/blue.png" alt="Synthetic contain example"></section>
+    <section><h2>Full image</h2><img id="mock-full" src="/blue.png" alt="Synthetic full image example"></section>
+    <section><h2>Background</h2><div id="mock-background" role="img" aria-label="Synthetic background example"></div></section>
+    <section><h2>Closed seam</h2><img id="mock-seam" src="/blue.png" alt="Two neighboring masks joined into one"></section>
+  </div>
+  <script type="module" src="/mock.js"></script>
+</body></html>

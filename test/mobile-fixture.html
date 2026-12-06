@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PureView mobile fixture</title>
+<style>
+  body { margin: 16px; font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 540px; margin-inline: auto; }
+  img { display: block; max-width: 100%; height: auto; }
+  button { min-height: 44px; font: inherit; }
+  #below-fold { margin-block-start: 110vh; }
+</style>
+<main>
+  <h1>PureView mobile test</h1>
+  <p>The top image loads after a short delay. In Strict, the runner should appear with opaque masks.</p>
+  <img src="/slow-runner.jpg" width="260" alt="Runner">
+  <p><button id="append-runner">Append a runner photograph</button></p>
+  <div id="added"></div>
+  <section id="below-fold">
+    <h2>Scroll and rotate</h2>
+    <p>The image changes from a runner in portrait to a green pattern in landscape.</p>
+    <picture>
+      <source media="(orientation: landscape)" srcset="/green.png">
+      <img src="/runner.jpg" width="260" loading="lazy" alt="Responsive image">
+    </picture>
+  </section>
+</main>
+<script src="/mobile.js"></script>
+</html>

@@ -1,0 +1,50 @@
+{
+  "vendor/nudenet/320n.pt": {
+    "sha256": "1d25e219d536dcd6994651020d3c7cba642d13990e6eef934ed7a8ba650fb582",
+    "bytes": 6219609
+  },
+  "vendor/nudenet/source/LICENSE": {
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "bytes": 34523
+  },
+  "vendor/nudenet/source/LICENSE.md": {
+    "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+    "bytes": 34523
+  },
+  "vendor/nudenet/source/MANIFEST.in": {
+    "sha256": "d63e1a00586320eb243e4b945b6638f72a7f21ab07e5b113bc7a544d87c8a154",
+    "bytes": 25
+  },
+  "vendor/nudenet/source/nudenet/__init__.py": {
+    "sha256": "41b8c8fda4f77d1d9a2705cc6ba9180d759a269ad89bf19ddae61f72915b97fd",
+    "bytes": 34
+  },
+  "vendor/nudenet/source/nudenet/nudenet.py": {
+    "sha256": "4ce2b9e18a698196afc7ec5bef66c2f2be14b85dc6c57041a4392fbb58c1952c",
+    "bytes": 9067
+  },
+  "vendor/nudenet/source/README.md": {
+    "sha256": "b3d8e2aaf1ad93a0a335d863db5e972336bd3b3edd0b68251405bae771936db9",
+    "bytes": 3654
+  },
+  "vendor/nudenet/source/setup.py": {
+    "sha256": "acef07396af96db42374fc2f26799111d0989873f00da5494ac54a0ecf83ff09",
+    "bytes": 3539
+  },
+  "vendor/README.md": {
+    "sha256": "47b739a16c7ef5023d49e9242cb0b0b6aadf8d94f2a9b5303a14bad39cade60e",
+    "bytes": 3218
+  },
+  "vendor/ultralytics/export-requirements.txt": {
+    "sha256": "ae410403bb3e7bfea357feb8b5faeb5d5ee35f8700b9f9b4eb373f41e5d36608",
+    "bytes": 823
+  },
+  "vendor/ultralytics/ultralytics-8.2.38.tar.gz": {
+    "sha256": "88c1b96ca1319e78e1ef83ce6181ec66405ad43b68c14db4901aca6f87331ab8",
+    "bytes": 682063
+  },
+  "vendor/ultralytics/ultralytics-8.2.46.tar.gz": {
+    "sha256": "2b61aecee70489bca737faed7f8064607ef92d9335dc3155f8780e22447b9c68",
+    "bytes": 683065
+  }
+}

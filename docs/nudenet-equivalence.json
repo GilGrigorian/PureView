@@ -1,0 +1,322 @@
+{
+  "checkpointSHA256": "1d25e219d536dcd6994651020d3c7cba642d13990e6eef934ed7a8ba650fb582",
+  "shippedSHA256": "c15d8273adad2d0a92f014cc69ab2d6c311a06777a55545f2c4eb46f51911f0f",
+  "exportSHA256": "73c34649b87fda116b9f95c6caaee2d6019ac8a9cc191c7bd0b3ffd8476deb72",
+  "opset": 17,
+  "labels": {
+    "0": "FEMALE_GENITALIA_COVERED",
+    "1": "FACE_FEMALE",
+    "2": "BUTTOCKS_EXPOSED",
+    "3": "FEMALE_BREAST_EXPOSED",
+    "4": "FEMALE_GENITALIA_EXPOSED",
+    "5": "MALE_BREAST_EXPOSED",
+    "6": "ANUS_EXPOSED",
+    "7": "FEET_EXPOSED",
+    "8": "BELLY_COVERED",
+    "9": "FEET_COVERED",
+    "10": "ARMPITS_COVERED",
+    "11": "ARMPITS_EXPOSED",
+    "12": "FACE_MALE",
+    "13": "BELLY_EXPOSED",
+    "14": "MALE_GENITALIA_EXPOSED",
+    "15": "ANUS_COVERED",
+    "16": "FEMALE_BREAST_COVERED",
+    "17": "BUTTOCKS_COVERED"
+  },
+  "architecture": {
+    "nc": 18,
+    "depth_multiple": 0.33,
+    "width_multiple": 0.25,
+    "backbone": [
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          64,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          128,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        3,
+        "C2f",
+        [
+          128,
+          true
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          256,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        6,
+        "C2f",
+        [
+          256,
+          true
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          512,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        6,
+        "C2f",
+        [
+          512,
+          true
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          1024,
+          3,
+          2
+        ]
+      ],
+      [
+        -1,
+        3,
+        "C2f",
+        [
+          1024,
+          true
+        ]
+      ],
+      [
+        -1,
+        1,
+        "SPPF",
+        [
+          1024,
+          5
+        ]
+      ]
+    ],
+    "head": [
+      [
+        -1,
+        1,
+        "nn.Upsample",
+        [
+          "None",
+          2,
+          "nearest"
+        ]
+      ],
+      [
+        [
+          -1,
+          6
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        3,
+        "C2f",
+        [
+          512
+        ]
+      ],
+      [
+        -1,
+        1,
+        "nn.Upsample",
+        [
+          "None",
+          2,
+          "nearest"
+        ]
+      ],
+      [
+        [
+          -1,
+          4
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        3,
+        "C2f",
+        [
+          256
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          256,
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          -1,
+          12
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        3,
+        "C2f",
+        [
+          512
+        ]
+      ],
+      [
+        -1,
+        1,
+        "Conv",
+        [
+          512,
+          3,
+          2
+        ]
+      ],
+      [
+        [
+          -1,
+          9
+        ],
+        1,
+        "Concat",
+        [
+          1
+        ]
+      ],
+      [
+        -1,
+        3,
+        "C2f",
+        [
+          1024
+        ]
+      ],
+      [
+        [
+          15,
+          18,
+          21
+        ],
+        1,
+        "Detect",
+        [
+          "nc"
+        ]
+      ]
+    ],
+    "ch": 3
+  },
+  "outputShape": [
+    1,
+    22,
+    2100
+  ],
+  "graphNodes": [
+    323,
+    261
+  ],
+  "identicalGraph": false,
+  "samples": [
+    {
+      "file": "test/assets/runner.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.0008697509765625
+    },
+    {
+      "file": "test/assets/strict/beach.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.00042724609375
+    },
+    {
+      "file": "test/assets/strict/cropped-beach.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.00042724609375
+    },
+    {
+      "file": "test/assets/strict/crossed-legs.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.0005950927734375
+    },
+    {
+      "file": "test/assets/strict/fashion.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.000579833984375
+    },
+    {
+      "file": "test/assets/strict/market.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.00140380859375
+    },
+    {
+      "file": "test/assets/strict/park-bench.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.00091552734375
+    },
+    {
+      "file": "test/assets/strict/reclining-swimwear.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.000640869140625
+    },
+    {
+      "file": "test/assets/strict/volleyball.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.0004119873046875
+    },
+    {
+      "file": "test/assets/strict/yoga-pair.jpg",
+      "maxAbsoluteError": 0.0,
+      "torchMaxAbsoluteError": 0.001129150390625
+    }
+  ],
+  "identicalExportedInitializers": 127
+}

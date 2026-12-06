@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-page="options">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PureView</title><link rel="stylesheet" href="ui.css"><script type="module" src="ui.js"></script></head>
+<body>
+  <main class="shell">
+    <header class="top"><img class="logo" src="icons/48.png" width="48" height="48" alt=""><div class="brand"><p>PureView</p><h1 data-t="advanced">Advanced modesty settings</h1></div></header>
+    <section class="controls options" aria-labelledby="level-title">
+      <h2 id="level-title" data-t="level">Protection level</h2>
+      <fieldset class="segments" aria-labelledby="level-title">
+        <label><input type="radio" name="preset" value="basic"><span data-t="basic">Basic</span></label>
+        <label><input type="radio" name="preset" value="religious"><span data-t="religious">Religious</span></label>
+        <label><input type="radio" name="preset" value="strict"><span data-t="strict">Strict</span></label>
+        <label><input type="radio" name="preset" value="custom"><span data-t="custom">Custom</span></label>
+      </fieldset>
+      <p class="preset-description" id="preset-description"></p>
+      <div class="option"><div><label for="audience" data-t="audience">Who to filter</label><p data-t="audienceHint">PureView still masks regions when the model cannot confidently distinguish women from men.</p></div>
+        <select id="audience"><option value="everyone" data-t="everyone">Everyone</option><option value="women" data-t="women">Women</option><option value="men" data-t="men">Men</option></select></div>
+    </section>
+    <section aria-labelledby="categories-title" class="category-section">
+      <h2 id="categories-title" data-t="categoryTitle">What to conceal</h2>
+      <p data-t="categoryHint">Changing these choices creates a Custom preset. Experimental body regions work best in clear photos.</p>
+      <div class="category-grid" id="categories"></div>
+      <p class="notice" data-t="unavailableHint">The bundled models cannot reliably distinguish neck, cleavage, garment types, or sexual activity.</p>
+    </section>
+    <section class="controls options" aria-labelledby="behavior-title">
+      <h2 id="behavior-title" data-t="behavior">Detection and concealment</h2>
+      <div class="slider-row"><label for="sensitivity" data-t="sensitivity">Detection sensitivity</label><output id="sensitivity-value" for="sensitivity"></output></div>
+      <input id="sensitivity" type="range" min="0" max="100" step="1">
+      <div class="slider-row"><label for="padding" data-t="padding">Censorship padding</label><output id="padding-value" for="padding"></output></div>
+      <input id="padding" type="range" min="0" max="40" step="1">
+      <div class="option"><div><label for="full-image" data-t="fullImage">Conceal the entire image</label><p data-t="fullImageHint">Cover the entire visible image when a sensitive region is found.</p></div><label class="switch"><input id="full-image" type="checkbox" role="switch" data-label="fullImage"><span aria-hidden="true"></span></label></div>
+      <div class="option"><div><label for="conceal-failures" data-t="concealFailures">Hide images when a scan fails</label><p data-t="concealFailuresHint">Conceal the whole image if scanning fails. In standard coverage, this also applies when limbs cannot be located.</p></div><label class="switch"><input id="conceal-failures" type="checkbox" role="switch" data-label="concealFailures"><span aria-hidden="true"></span></label></div>
+      <div class="option"><div><label for="strict-coverage" data-t="strictCoverage">Conservative body coverage</label><p id="strict-coverage-hint" data-t="strictCoverageHint">Use nearby person regions when selected areas cannot be isolated.</p></div><label class="switch"><input id="strict-coverage" type="checkbox" role="switch" data-label="strictCoverage" aria-describedby="strict-coverage-hint"><span aria-hidden="true"></span></label></div>
+      <div class="option"><div><label for="full-on-uncertain" data-t="fullOnUncertain">Whole-image fallback</label><p id="full-on-uncertain-hint" data-t="fullOnUncertainHint">With conservative coverage, hide the image if enabled regions remain uncertain. This can cover unselected areas.</p></div><label class="switch"><input id="full-on-uncertain" type="checkbox" role="switch" data-label="fullOnUncertain" aria-describedby="full-on-uncertain-hint"><span aria-hidden="true"></span></label></div>
+      <div class="option"><div><label for="backgrounds" data-t="backgrounds">Scan backgrounds</label><p data-t="backgroundHint">Check supported images used as website backgrounds.</p></div><label class="switch"><input id="backgrounds" type="checkbox" role="switch" data-label="backgrounds"><span aria-hidden="true"></span></label></div>
+      <div class="option"><div><span data-t="resetTitle">Default modesty settings</span><p data-t="resetHint">Restore the default preset and clear saved custom choices.</p></div><button type="button" id="reset-modesty" data-t="reset">Reset</button></div>
+    </section>
+    <section class="controls options" aria-labelledby="appearance-title">
+      <h2 id="appearance-title" data-t="appearance">Appearance</h2>
+      <div class="option"><label for="language" data-t="language">Language</label><select id="language"><option value="en" lang="en">English</option><option value="he" lang="he">עברית</option><option value="ar" lang="ar">العربية</option></select></div>
+      <div class="option"><label for="theme" data-t="theme">Theme</label><select id="theme"><option value="system" data-t="system">System</option><option value="light" data-t="light">Light</option><option value="dark" data-t="dark">Dark</option></select></div>
+    </section>
+    <p class="notice" data-t="limitations">Detection can miss sensitive regions. Chrome limits which pages extensions can protect.</p>
+    <section class="controls options" aria-labelledby="about-title"><h2 id="about-title" data-t="about">About PureView</h2><p><a href="source.html" data-t="sourceCode">Source code, license, and third-party notices</a></p></section>
+    <section class="community-card" aria-labelledby="community-settings-title">
+      <h2 id="community-settings-title" data-t="communityTitle">Join the PureView Community</h2>
+      <p data-t="communityHint">Get product news and improvement updates. Joining is optional. All filtering features are free without registration.</p>
+      <div class="community-actions"><a class="link-button" data-external="community" data-t="joinCommunity">Join community</a><a class="link-button" data-external="support" data-t="supportPaypal">Support via PayPal</a></div>
+      <p data-t="supportMessage">PureView is completely free. Your voluntary support helps us keep it free and continue improving it.</p>
+      <p class="notice" data-t="externalLanguage">Registration opens an English Brevo form. PayPal controls its payment-page language.</p>
+      <p data-t="publisher">Published by Looplay Studios</p>
+      <a data-external="contact" data-t="businessContact">Business and sponsorship contact</a>
+    </section>
+    <p id="settings-message" role="status" class="notice"></p>
+  </main>
+</body>
+</html>

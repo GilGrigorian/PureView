@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PureView · local image fixture</title>
+  <style>
+    body { font: 16px/1.4 system-ui, sans-serif; margin: 24px; color: #132e23; }
+    main { max-width: 1050px; margin: auto; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+    .grid > div { padding: 12px; border: 1px solid #dae5dc; border-radius: 8px; }
+    img, #background { display: block; width: 154px; height: 96px; }
+    #responsive { object-fit: cover; object-position: 70% 32%; }
+    #background { background: url('/green.png') center / cover no-repeat; }
+    #complex { background: url('/blue.png'), linear-gradient(90deg,white,black); }
+    #complex, #vector { width: 154px; height: 96px; }
+    #spacer { height: 1400px; }
+  </style>
+</head>
+<body><main>
+  <h1>PureView image fixture</h1>
+  <p>The extension runs real model inference on these synthetic color patterns. <a href="/mock">Open the mock mask fixture</a> to see deterministic rectangles.</p>
+  <div class="grid">
+    <div>Static<img id="static" src="/blue.png" alt="Blue pattern"></div>
+    <div>Slow response<img id="slow" src="/slow.png" alt="Slow PNG"></div>
+    <div>Duplicate<img id="duplicate" src="/duplicate.png" alt="Same pixels on another URL"></div>
+    <div>Picture and cover<picture><source media="(max-width: 600px)" srcset="/green.png"><img id="responsive" src="/blue.png" alt="Responsive pattern"></picture></div>
+    <div>Background<div id="background" role="img" aria-label="Green pattern"></div></div>
+    <div>Multiple background layers<div id="complex" role="img" aria-label="Layered background"></div></div>
+    <div>Failed download<img id="broken" src="/missing.png" alt="Missing asset"></div>
+    <div>Unsupported SVG<img id="vector" src="/shape.svg" alt="Blue vector outline"></div>
+  </div>
+  <p><button id="replace">Replace static image</button> <button id="append">Append an image</button></p>
+  <div id="added"></div>
+  <div id="spacer"></div>
+  <img id="lazy" src="/green.png" loading="lazy" alt="Lazy image">
+</main><script src="/fixture.js"></script></body></html>

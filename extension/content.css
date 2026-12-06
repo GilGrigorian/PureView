@@ -1,0 +1,24 @@
+:root:not([data-pureview-off]) img:not([data-pureview-image="clear"]):not([data-pureview-image="masked"]) {
+  opacity: 0 !important;
+  transition-property: none !important;
+}
+:root:not([data-pureview-off]) img[data-pureview-image="masked"] {
+  filter: var(--pureview-filter) !important;
+  transition-property: none !important;
+}
+:root:not([data-pureview-off]) [data-pureview-bg="pending"],
+:root:not([data-pureview-off]) [data-pureview-bg="blocked"] {
+  background-image: none !important;
+  transition-property: none !important;
+}
+:root:not([data-pureview-off]) [data-pureview-bg="masked"] {
+  background-image: var(--pureview-bg-image) !important;
+  background-position: var(--pureview-bg-position) !important;
+  background-size: var(--pureview-bg-size) !important;
+  background-origin: var(--pureview-bg-origin) !important;
+  background-clip: var(--pureview-bg-clip) !important;
+  background-repeat: var(--pureview-bg-repeat) !important;
+  background-attachment: var(--pureview-bg-attachment) !important;
+  background-blend-mode: var(--pureview-bg-blend) !important;
+  transition-property: none !important;
+}

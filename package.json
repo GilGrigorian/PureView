@@ -1,0 +1,44 @@
+{
+  "name": "pureview",
+  "version": "0.7.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --experimental-transform-types --disable-warning=ExperimentalWarning --test --test-isolation=none test/core.test.ts",
+    "test:model": "node scripts/model-test.mjs",
+    "test:browser": "node scripts/browser-test.mjs",
+    "test:firefox": "node scripts/firefox-browser-test.mjs",
+    "test:packages": "node scripts/package-test.mjs",
+    "test:strict": "node scripts/strict-benchmark.mjs",
+    "test:performance": "node scripts/performance-benchmark.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "fixture": "node scripts/fixture.mjs",
+    "test:community": "node scripts/community-test.mjs"
+  },
+  "dependencies": {
+    "onnxruntime-web": "1.31.1"
+  },
+  "devDependencies": {
+    "@types/chrome": "0.1.38",
+    "esbuild": "0.28.2",
+    "eslint": "10.16.0",
+    "fflate": "0.8.2",
+    "playwright-core": "1.65.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  },
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/GilGrigorian/PureView.git"
+  },
+  "homepage": "https://github.com/GilGrigorian/PureView",
+  "bugs": {
+    "url": "https://github.com/GilGrigorian/PureView/issues"
+  }
+}
